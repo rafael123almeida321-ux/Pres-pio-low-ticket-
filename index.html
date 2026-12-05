@@ -363,7 +363,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 <body>
 
 <div class="topbar js-launch" hidden role="note">O Advento começa domingo. Para começar o calendário em <b>1º de dezembro</b>, garanta até 30/11 · faltam <b class="js-cd-txt">--</b></div>
-<div class="topbar js-late" hidden role="note">Ainda dá tempo: comece hoje no ritmo de <b>12 noites</b> ou <b>6 noites</b> e termine na noite de Natal.</div>
+<div class="topbar js-late" hidden role="note">Faltam <b class="js-noites">--</b> noites para o Natal. Ainda dá tempo de começar hoje.</div>
 <div class="review" id="review" hidden>Versão de revisão: o link do checkout ainda não foi configurado.</div>
 
 <!-- HERO -->
@@ -553,7 +553,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
     <h2 style="text-align:center">O presépio está nos dois planos</h2>
     <p class="planos-sub">Escolha entre levar o kit da família ou receber também os jogos, o teatrinho e a licença para usar com a turma.</p>
     <p class="launch js-launch planos-aviso" hidden>O calendário de 24 dias começa em <b>1º de dezembro</b>. Garanta até <b class="js-ate"></b> para imprimir com calma e começar junto.</p>
-    <p class="launch js-late planos-aviso" hidden>Comprou depois do dia 1º? Use o ritmo de 12 noites (a partir de 13/12) ou de 6 noites e termine junto, na noite de Natal.</p>
+    <p class="launch js-late planos-aviso" hidden>Começando hoje? Na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez. Depois, sigam uma noite por vez. Se preferir, use o ritmo de 12 noites (a partir de 13/12) ou de 6 noites. Em todos, o presépio fica completo na noite de Natal.</p>
     <div class="planos">
       <article class="plano basico">
         <p class="plano-tag">Básico</p>
@@ -596,7 +596,8 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       </article>
     </div>
     <p class="cd-label js-launch" hidden>Para começar em 1º de dezembro, faltam:</p>
-    <div class="cd js-launch" hidden aria-live="off"><span><b class="js-d">0</b>dias</span><span><b class="js-h">00</b>horas</span><span><b class="js-m">00</b>min</span><span><b class="js-s">00</b>seg</span></div>
+    <p class="cd-label js-late" hidden>Para a noite de Natal, faltam:</p>
+    <div class="cd js-launch js-late" hidden aria-live="off"><span><b class="js-d">0</b>dias</span><span><b class="js-h">00</b>horas</span><span><b class="js-m">00</b>min</span><span><b class="js-s">00</b>seg</span></div>
     <p class="pay" style="text-align:center">Pagamento único pela Cakto, no Pix ou no cartão. Os arquivos chegam no seu e-mail logo depois da confirmação do pagamento. Garantia de 7 dias nos dois planos.</p>
   </div>
 </section>
@@ -653,7 +654,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <details><summary>Que papel devo usar?</summary><p>Para as peças, um papel mais grosso (180 g) deixa o presépio firme. Com sulfite comum, cole a folha num papelão fino, como o de uma caixa de cereal, antes de recortar. Para os cartões, sulfite comum serve.</p></details>
       <details><summary>Para qual idade é?</summary><p>De 3 a 9 anos, com um adulto lendo e recortando junto. Para crianças de 2 a 4 anos, use o bônus Versão para os Pequenininhos.</p></details>
       <details><summary>Serve para católicos e evangélicos?</summary><p>Sim. As histórias seguem os textos de Lucas e Mateus em linguagem cristã para qualquer igreja. Quando um detalhe vem da tradição, como o boi e o jumentinho, o cartão avisa.</p></details>
-      <details><summary>Comprei depois de 1º de dezembro. Ainda dá tempo?</summary><p>Você escolhe o ritmo: 24 dias (a partir de 1º de dezembro), 12 noites (a partir de 13/12), 6 noites (duas peças por noite) ou uma noite especial, montando tudo de uma vez. Dá para começar em qualquer dia até o Natal.</p></details>
+      <details><summary>Comprei depois de 1º de dezembro. Ainda dá tempo?</summary><p>Dá, sim. O jeito mais simples: na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez; depois sigam uma noite por vez até o Natal. Também dá para usar o ritmo de 12 noites (a partir de 13/12), de 6 noites (duas peças por noite) ou uma noite especial, montando tudo de uma vez. O PDF chega na hora, então você pode imprimir e começar hoje mesmo.</p></details>
       <details><summary>Posso usar na escola ou na igreja?</summary><p>Sim, com o plano Completo. Ele inclui a licença para usar com uma turma, grupo de catequese ou escola dominical de até 40 crianças, e um roteiro de 4 encontros para o Advento. O plano Básico é para uso da sua família.</p></details>
       <details><summary>Qual a diferença entre os planos?</summary><p>O presépio de 24 peças, o devocional e os 4 bônus estão nos dois. O Completo acrescenta o Teatrinho do Presépio, o Jogo da Memória, a Trilha até Belém, os Cartões e Etiquetas de Presente e a licença para turma e catequese.</p></details>
       <details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único: R$ 9,99 no Básico ou R$ 19,99 no Completo.</p></details>
@@ -776,8 +777,26 @@ track("landing_view", { source: new URLSearchParams(location.search).get("from")
     };
     tick(); const timer = setInterval(tick, 1000);
   } else if (L && L.ate) {
-    const ini = new Date("2026-12-24T23:59:59-03:00");
-    if (new Date() <= ini) document.querySelectorAll(".js-late").forEach(e => e.hidden = false);
+    // Depois de 1º/12: prazo real é a noite de Natal (24/12). Contagem igual para todos.
+    const natal = new Date("2026-12-24T23:59:59-03:00").getTime();
+    if (Date.now() <= natal) {
+      document.querySelectorAll(".js-late").forEach(e => e.hidden = false);
+      const pad = n => String(n).padStart(2, "0");
+      const hojeSP = new Date(Date.now() - 3 * 36e5); // data em São Paulo (UTC-3)
+      const noites = 24 - hojeSP.getUTCDate() + 1;
+      document.querySelectorAll(".js-noites").forEach(e => e.textContent = noites);
+      if (noites <= 1) document.querySelectorAll(".topbar.js-late").forEach(e => e.innerHTML = "Hoje é a noite de Natal: imprima e montem o presépio juntos, numa noite especial.");
+      const tick2 = () => {
+        const ms = natal - Date.now();
+        if (ms <= 0) { clearInterval(t2); return; }
+        const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+        document.querySelectorAll(".js-d").forEach(e => e.textContent = d);
+        document.querySelectorAll(".js-h").forEach(e => e.textContent = pad(h));
+        document.querySelectorAll(".js-m").forEach(e => e.textContent = pad(m));
+        document.querySelectorAll(".js-s").forEach(e => e.textContent = pad(sec));
+      };
+      tick2(); const t2 = setInterval(tick2, 1000);
+    }
   }
 })();
 
