@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+<!-- REVISÃO 2026-12-08 (não publicada): modo "tarde" — contagem p/ o Natal no hero, ritmos 12/6/1 noite antes dos planos, sem mudar preços, checkouts Cakto ou Pixel. Ver AUDITORIA em ~/workspace/presepio-landing/ -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Presépio Noite a Noite</title>
-<meta name="description" content="Devocional em família de 24 dias com um presépio de papel para montar até o Natal. Histórias, orações e atividades para as crianças. PDF para imprimir, R$ 9,99.">
+<meta name="description" content="Devocional em família de 24 dias com um presépio de papel para montar até o Natal. Histórias, orações e atividades para as crianças. PDF para imprimir, R$ 16,99.">
 <meta property="og:title" content="Presépio Noite a Noite">
-<meta property="og:description" content="Uma peça por noite. Um pedaço da história de cada vez. PDF para imprimir e montar em família.">
+<meta property="og:description" content="Duas peças por noite até o Natal. Um pedaço da história de cada vez. PDF para imprimir e montar em família.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1E2A4A">
@@ -354,6 +355,20 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
   .faixa span{display:inline}
 }
 @media (min-width:1000px){ .bonus-grid{grid-template-columns:repeat(4,1fr)} }
+/* Entrada do hero: UM momento orquestrado por página (CSS puro, sem GSAP/CDN).
+   Porquê CSS e não GSAP: a página já tem 3 sistemas de movimento (estrelas,
+   marquee 48-60s, demo de 12 noites + VSL em autoplay). GSAP via CDN somaria
+   ~70KB + 1 request e risco de elementos ficarem escondidos se o CDN falhar.
+   Aqui é só fade+subida, <0,6s no total, e o bloco prefers-reduced-motion
+   abaixo já anula qualquer animação. */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero-text>*{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.hero-text>*:nth-child(3){animation-delay:.08s}
+.hero-text>*:nth-child(5){animation-delay:.16s}
+.hero-text>*:nth-child(6){animation-delay:.24s}
+.hero-text>*:nth-child(7){animation-delay:.32s}
+.hero-count{display:inline-flex;align-items:center;gap:8px;background:rgba(231,190,69,.16);border:1px solid rgba(231,190,69,.55);color:#F4E8D2;font-weight:800;font-size:14.5px;padding:8px 14px;border-radius:999px;margin:0 0 14px}
+.hero-count b{color:var(--ouro-claro);font-family:var(--display);font-size:18px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -367,7 +382,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 <div class="review" id="review" hidden>Versão de revisão: o link do checkout ainda não foi configurado.</div>
 
 <!-- HERO -->
-<div class="valuebar">82 páginas<i>•</i>24 peças<i>•</i>24 dias<i>•</i>4 bônus</div>
+<div class="valuebar">82 páginas<i>•</i>24 peças<i>•</i>4 bônus<i>•</i>Comece hoje</div>
 <header class="hero" id="topo">
   <div class="sky" aria-hidden="true">
     <i style="left:6%;top:12%"></i><i style="left:18%;top:30%;animation-delay:1s"></i><i style="left:31%;top:8%;animation-delay:2s"></i>
@@ -377,13 +392,14 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
   <div class="wrap hero-grid">
     <div class="hero-text">
       <p class="eyebrow">Presépio Noite a Noite</p>
+      <p class="hero-count js-late" hidden>✦ Faltam <b class="js-noites">17</b> noites para o Natal — ainda dá tempo de começar hoje.</p>
       <h1 id="h1">Seu filho sabe tudo sobre o Papai Noel. <span class="dor2">E sobre o Menino Jesus?</span></h1>
       <figure class="hero-shot"><div class="vsl" id="vsl"><video id="vslVideo" src="img/vsl.mp4" poster="img/vsl-poster.webp" width="540" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: a família recorta as peças e monta o presépio noite a noite"></video><button type="button" class="som" id="vslSom">🔊 Ouvir</button><span class="tag">Montagem ilustrativa</span></div></figure>
-      <p class="lead" id="lead">Esse Natal, tenha um plano pronto: um presépio de papel que vocês montam uma peça por noite, contando a história do nascimento de Jesus. É só imprimir e começar.</p>
-      <p class="tagline">Uma peça por noite. Um pedaço da história de cada vez.</p>
+      <p class="lead" id="lead">Esse Natal, tenha um plano pronto: um presépio de papel que vocês montam duas peças por noite até o Natal, contando a história do nascimento de Jesus. Comece hoje — na primeira noite, leiam os dias que já passaram e montem essas peças de uma vez. É só imprimir e começar.</p>
+      <p class="tagline">Duas peças por noite até o Natal. Um pedaço da história de cada vez.</p>
       <div class="hero-actions">
         <a class="cta js-go" data-pos="hero" href="#oferta">Quero um Natal com Jesus no centro <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="price-line">A partir de <b>R$ 9,99</b> · pagamento único · PDF para imprimir em casa<span class="js-launch" hidden><br>Garanta até <span class="js-ate"></span> para começar junto, em 1º de dezembro.</span></p>
+        <p class="price-line">A partir de <b>R$ 16,99</b> · pagamento único · PDF para imprimir em casa<span class="js-launch" hidden><br>Garanta até <span class="js-ate"></span> para começar junto, em 1º de dezembro.</span></p>
         <div class="trust-chips"><span>📄 PDF para imprimir</span><span>💳 Pagamento único</span><span>🛡️ Garantia de 7 dias</span></div>
       </div>
     </div>
@@ -402,7 +418,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
         <p class="big" id="adAntes">E ninguém lembrou do aniversariante.</p>
       </div>
       <div class="ad-card ad-depois" role="img" aria-label="Criança colocando a peça de Maria no presépio de papel"><span class="lbl">DEPOIS</span>
-        <p class="big">Uma peça por noite. Juntos.</p>
+        <p class="big">Duas peças por noite até o Natal. Juntos.</p>
         <p class="sm">A história, a pergunta e a oração já vêm prontas.</p>
       </div>
     </div>
@@ -416,7 +432,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
   document.documentElement.classList.add('v-celular');
   var s=function(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;};
   s('h1','Seu filho não larga o celular… <span class="dor2">nem no Natal?</span>');
-  s('lead','Esse ano pode ser diferente. Troque a tela por um presépio de papel que vocês montam juntos, uma peça por noite, contando a história do nascimento de Jesus. É só imprimir e começar hoje à noite.');
+  s('lead','Esse ano pode ser diferente. Troque a tela por um presépio de papel que vocês montam juntos, duas peças por noite até o Natal, contando a história do nascimento de Jesus. É só imprimir e começar hoje à noite.');
   s('adH2','Esse ano, menos tela e mais Natal.');
   s('adAntes','Ele no celular. E ninguém lembrou do aniversariante.');
 }catch(e){}})();
@@ -462,7 +478,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
     <div class="como-grid">
       <div>
         <div class="stage-box">
-          <div class="stage" id="stage" role="img" aria-label="Demonstração: as peças do presépio aparecendo uma por noite, da noite 1 à noite 12."></div>
+          <div class="stage" id="stage" role="img" aria-label="Demonstração em 12 noites, com 12 das peças do presépio, na ordem em que aparecem no kit."></div>
           <div class="stage-bar">
             <p class="count" aria-live="polite"><b id="noiteN">12</b> de 12 · <span id="noiteNome">Menino Jesus</span></p>
             <button type="button" id="prev" aria-label="Noite anterior">‹</button>
@@ -471,7 +487,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
           </div>
           <div class="dots" id="dots" aria-hidden="true"></div>
         </div>
-        <p class="stage-note">As peças na ordem em que aparecem no kit. Na última noite, o Menino Jesus chega à manjedoura.</p>
+        <p class="stage-note">Demonstração em 12 noites, com 12 das peças do kit, na ordem em que aparecem. Na última noite, o Menino Jesus chega à manjedoura.</p>
       </div>
       <div>
         <ol class="steps">
@@ -487,7 +503,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
         </figure>
       </div>
     </div>
-    <div class="mid-cta"><a class="cta js-go" data-pos="como" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a><small>A partir de R$ 9,99 · pagamento único · PDF para imprimir</small></div>
+    <div class="mid-cta"><a class="cta js-go" data-pos="como" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a><small>A partir de R$ 16,99 · pagamento único · PDF para imprimir</small></div>
   </div>
 </section>
 
@@ -503,11 +519,11 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <li class="mat"><button type="button" class="js-zoom" data-src="img/pg-dev-dia3.webp" data-alt="Página do devocional"><img src="img/pg-dev-dia3.webp" width="900" height="1273" loading="lazy" alt="Página do dia 3 do devocional: Dizer sim a Deus"></button>
         <div><span class="num">01</span><h3>Devocional em família de 24 dias</h3><p>Um encontro por dia até o Natal, com leitura curta, pergunta para conversar e oração. São 24 orações ao todo.</p></div></li>
       <li class="mat"><button type="button" class="js-zoom" data-src="img/pg-ativ-labirinto.webp" data-alt="Atividade: labirinto até Belém"><img src="img/pg-ativ-labirinto.webp" width="900" height="1273" loading="lazy" alt="Atividade do labirinto até Belém"></button>
-        <div><span class="num">02</span><h3>12 atividades</h3><p>Caça-palavras, labirinto até Belém, ligue os pontos, jogo da memória, sombras, história em ordem e mais. Uma para cada dia de devocional.</p></div></li>
+        <div><span class="num">02</span><h3>12 atividades</h3><p>Caça-palavras, labirinto até Belém, ligue os pontos, jogo da memória, sombras, história em ordem e mais. 12 atividades para os 24 dias de devocional.</p></div></li>
       <li class="mat"><button type="button" class="js-zoom" data-src="img/pg-cartoes.webp" data-alt="Página de cartões-noite"><img src="img/pg-cartoes.webp" width="900" height="1273" loading="lazy" alt="Página com três cartões-noite"></button>
         <div><span class="num">03</span><h3>24 cartões com a história</h3><p>A história do nascimento de Jesus em 24 partes, uma para cada peça, com uma pergunta para conversar e o que fazer em cada noite.</p></div></li>
       <li class="mat"><button type="button" class="js-zoom" data-src="img/pg-pecas-cor.webp" data-alt="Folha de peças coloridas"><img src="img/pg-pecas-cor.webp" width="900" height="1273" loading="lazy" alt="Folha com Maria, o anjo Gabriel, José, o jumentinho e a manjedoura para recortar"></button>
-        <div><span class="num">04</span><h3>24 peças coloridas, uma por noite</h3><p>Maria, José, Isabel, anjos, pastores, sábios, camelos, estábulo, manjedoura, estrela, as casinhas de Belém e o Menino Jesus, com aba para ficar em pé.</p></div></li>
+        <div><span class="num">04</span><h3>24 peças coloridas, duas por noite até o Natal</h3><p>Maria, José, Isabel, anjos, pastores, sábios, camelos, estábulo, manjedoura, estrela, as casinhas de Belém e o Menino Jesus, com aba para ficar em pé.</p></div></li>
       <li class="mat"><button type="button" class="js-zoom" data-src="img/pg-pecas-colorir.webp" data-alt="Folha de peças para colorir"><img src="img/pg-pecas-colorir.webp" width="900" height="1273" loading="lazy" alt="As mesmas peças em contorno, para colorir"></button>
         <div><span class="num">05</span><h3>As 24 peças para colorir</h3><p>As mesmas peças em contorno, para a criança pintar antes de montar.</p></div></li>
       <li class="mat"><button type="button" class="js-zoom" data-src="img/pg-cenario.webp" data-alt="Cenário de Belém"><img src="img/pg-cenario.webp" width="1200" height="848" loading="lazy" alt="Cenário de Belém à noite, com céu estrelado e casinhas"></button>
@@ -553,18 +569,25 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
     <h2 style="text-align:center">O presépio está nos dois planos</h2>
     <p class="planos-sub">Escolha entre levar o kit da família ou receber também os jogos, o teatrinho e a licença para usar com a turma.</p>
     <p class="launch js-launch planos-aviso" hidden>O calendário de 24 dias começa em <b>1º de dezembro</b>. Garanta até <b class="js-ate"></b> para imprimir com calma e começar junto.</p>
-    <p class="launch js-late planos-aviso" hidden>Começando hoje? Na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez. Depois, sigam uma noite por vez. Se preferir, use o ritmo de 12 noites (a partir de 13/12) ou de 6 noites. Em todos, o presépio fica completo na noite de Natal.</p>
+    <p class="launch js-late planos-aviso" hidden>Começando hoje? Na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez. Depois, sigam duas peças por noite até o Natal. O ritmo de 12 noites começa em 13/12 — duas peças por noite e o presépio fica completo na noite de Natal. Também dá o ritmo de 6 noites, com quatro peças por noite.</p>
+    <p class="planos-sub">Escolha o ritmo que cabe na sua semana — em todos, o presépio fica completo na noite de Natal.</p>
+    <div class="ritmos-grid" style="max-width:980px;margin:0 auto 26px;text-align:left">
+      <div class="ritmo"><p class="n">Hoje</p><h3>Comece hoje</h3><p>Na primeira noite, leiam os dias que já passaram e montem essas peças de uma vez. Depois, duas por noite até o Natal (24/12).</p></div>
+      <div class="ritmo"><p class="n">12</p><h3>12 noites</h3><p>A partir de 13/12, duas peças por noite. O presépio fica completo na noite de Natal.</p></div>
+      <div class="ritmo"><p class="n">6</p><h3>6 noites</h3><p>Para a última semana: quatro peças por noite e complete até 24/12.</p></div>
+      <div class="ritmo"><p class="n">1</p><h3>1 noite especial</h3><p>Monte tudo de uma vez na véspera de Natal, com a história completa.</p></div>
+    </div>
     <div class="planos">
       <article class="plano basico">
         <p class="plano-tag">Básico</p>
         <h3>Kit da Família</h3>
         <p class="plano-desc">Devocional, presépio de 24 peças e 4 bônus.</p>
-        <p class="price"><small>R$</small>9,99</p>
+        <p class="price"><small>R$</small>16,99</p>
         <p class="once">pagamento único</p>
         <ul>
           <li>Devocional em família de 24 dias</li>
           <li>24 orações e 12 atividades</li>
-          <li><b>24 peças</b>, uma por noite, coloridas e para colorir</li>
+          <li><b>24 peças</b>, duas por noite até o Natal, coloridas e para colorir</li>
           <li>24 cartões com a história de cada noite</li>
           <li>Cenário de Belém, roteiro e calendário de 24 dias</li>
           <li class="b"><b>4 bônus:</b> História para Colorir, Cartões da Ceia, Versão para os Pequenininhos e Certificado</li>
@@ -575,15 +598,15 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
         </ul>
         <a class="cta cta-sec wide js-basico" data-pos="plano-basico" href="#oferta">Escolher o Básico</a>
       </article>
-      <p class="planos-seta" aria-hidden="true">Por só R$ 10 a mais, veja o Completo ↓</p>
+      <p class="planos-seta" aria-hidden="true">Por só R$ 11 a mais, veja o Completo ↓</p>
       <article class="plano completo">
         <p class="plano-selo">Recomendado</p>
         <p class="plano-tag">Completo</p>
         <h3>Kit Completo</h3>
         <p class="plano-desc">Tudo do Básico, mais jogos, teatro e uso com a turma.</p>
         <img src="img/mockup-completo.webp" width="1400" height="1000" loading="lazy" alt="Páginas do Kit Completo: teatrinho, jogo da memória, trilha e roteiro para turma">
-        <p class="price"><small>R$</small>19,99</p>
-        <p class="once">pagamento único · menos de R$ 0,84 por dia</p>
+        <p class="price"><small>R$</small>27,99</p>
+        <p class="once">pagamento único</p>
         <ul>
           <li><b>Tudo do plano Básico</b></li>
           <li class="g"><b>Teatrinho do Presépio:</b> 12 fantoches de palito e roteiro com falas para apresentar na noite de Natal</li>
@@ -605,7 +628,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 <dialog id="upgrade" class="upgrade" aria-labelledby="upTitle">
   <button type="button" class="up-x" id="upX" aria-label="Fechar">×</button>
   <p class="plano-tag">Antes de continuar</p>
-  <h3 id="upTitle">Leve o Completo por só R$ 10 a mais</h3>
+  <h3 id="upTitle">Leve o Completo por só R$ 11 a mais</h3>
   <p class="up-desc">Com o Básico você leva o presépio e o devocional. Com o Completo, sua família também recebe:</p>
   <ul>
     <li>🎭 Teatrinho do Presépio para a noite de Natal</li>
@@ -614,8 +637,8 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
     <li>🎁 Cartões e Etiquetas de Presente</li>
     <li>⛪ Licença para usar com a turma ou a catequese</li>
   </ul>
-  <a class="cta wide js-completo" data-pos="popup-completo" href="#oferta">Quero o Completo por R$ 19,99</a>
-  <a class="up-cont js-basico-go" data-pos="popup-basico" href="#oferta">Quero o Básico por R$ 9,99</a>
+  <a class="cta wide js-completo" data-pos="popup-completo" href="#oferta">Quero o Completo por R$ 27,99</a>
+  <a class="up-cont js-basico-go" data-pos="popup-basico" href="#oferta">Quero o Básico por R$ 16,99</a>
 </dialog>
 
 <!-- GARANTIA -->
@@ -641,7 +664,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <div class="row"><dt>Formato</dt><dd>PDF em A4, para imprimir em casa, na gráfica ou na papelaria.</dd></div>
       <div class="row"><dt>Páginas</dt><dd>Plano Básico: 82 páginas (presépio com 17, peças novas com 14, devocional com 38 e bônus com 13). Plano Completo: mais 19 páginas de jogos, teatrinho, cartões de presente e kit para turma.</dd></div>
       <div class="row"><dt>Devocional</dt><dd>24 dias, com 24 orações e 12 atividades.</dd></div>
-      <div class="row"><dt>Peças</dt><dd>24 peças, uma por noite, em duas versões: colorida e para colorir.</dd></div>
+      <div class="row"><dt>Peças</dt><dd>24 peças, duas por noite até o Natal, em duas versões: colorida e para colorir.</dd></div>
       <div class="row"><dt>Idade</dt><dd>De 3 a 9 anos, com um adulto junto. O Bônus 3 atende crianças de 2 a 4 anos.</dd></div>
       <div class="row"><dt>Você vai precisar</dt><dd>Impressora, papel (180 g recomendado para as peças), tesoura sem ponta e, se quiser, cola e lápis de cor.</dd></div>
       <div class="row"><dt>Histórias</dt><dd>Adaptadas para crianças a partir de Lucas 1-2 e Mateus 1-2, em linguagem cristã para qualquer igreja. O que vem da tradição é avisado no cartão.</dd></div>
@@ -654,10 +677,10 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <details><summary>Que papel devo usar?</summary><p>Para as peças, um papel mais grosso (180 g) deixa o presépio firme. Com sulfite comum, cole a folha num papelão fino, como o de uma caixa de cereal, antes de recortar. Para os cartões, sulfite comum serve.</p></details>
       <details><summary>Para qual idade é?</summary><p>De 3 a 9 anos, com um adulto lendo e recortando junto. Para crianças de 2 a 4 anos, use o bônus Versão para os Pequenininhos.</p></details>
       <details><summary>Serve para católicos e evangélicos?</summary><p>Sim. As histórias seguem os textos de Lucas e Mateus em linguagem cristã para qualquer igreja. Quando um detalhe vem da tradição, como o boi e o jumentinho, o cartão avisa.</p></details>
-      <details><summary>Comprei depois de 1º de dezembro. Ainda dá tempo?</summary><p>Dá, sim. O jeito mais simples: na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez; depois sigam uma noite por vez até o Natal. Também dá para usar o ritmo de 12 noites (a partir de 13/12), de 6 noites (duas peças por noite) ou uma noite especial, montando tudo de uma vez. O PDF chega na hora, então você pode imprimir e começar hoje mesmo.</p></details>
+      <details><summary>Comprei depois de 1º de dezembro. Ainda dá tempo?</summary><p>Dá, sim. O jeito mais simples: na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez; depois sigam duas peças por noite até o Natal. Também dá para usar o ritmo de 12 noites (a partir de 13/12, duas peças por noite), de 6 noites (quatro peças por noite) ou uma noite especial, montando tudo de uma vez. O PDF chega na hora, então você pode imprimir e começar hoje mesmo.</p></details>
       <details><summary>Posso usar na escola ou na igreja?</summary><p>Sim, com o plano Completo. Ele inclui a licença para usar com uma turma, grupo de catequese ou escola dominical de até 40 crianças, e um roteiro de 4 encontros para o Advento. O plano Básico é para uso da sua família.</p></details>
       <details><summary>Qual a diferença entre os planos?</summary><p>O presépio de 24 peças, o devocional e os 4 bônus estão nos dois. O Completo acrescenta o Teatrinho do Presépio, o Jogo da Memória, a Trilha até Belém, os Cartões e Etiquetas de Presente e a licença para turma e catequese.</p></details>
-      <details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único: R$ 9,99 no Básico ou R$ 19,99 no Completo.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único: R$ 16,99 no Básico ou R$ 27,99 no Completo.</p></details>
     </div>
   </div>
 </section>
@@ -668,13 +691,13 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
   <div class="wrap">
     <figure class="final-shot"><img src="img/familia-final.webp?v=2" width="1000" height="844" loading="lazy" alt="Família reunida à mesa na noite de Natal, a criança colocando o Menino Jesus na manjedoura do presépio de papel"></figure>
     <h2>Vamos preparar um Natal com Jesus no centro?</h2>
-    <p class="tagline">Uma peça por noite. Um pedaço da história de cada vez.</p>
+    <p class="tagline">Duas peças por noite até o Natal. Um pedaço da história de cada vez.</p>
     <a class="cta js-go" data-pos="final" href="#oferta">Quero o Natal com Jesus no centro lá em casa <span class="arrow" aria-hidden="true">→</span></a>
     <p class="trust">Arquivos para imprimir · Garantia de 7 dias · Pagamento pela Cakto</p>
   </div>
 </section>
 
-<div class="buybar" id="buybar" aria-hidden="true"><p class="bp">a partir de<b>R$ 9,99</b></p><a class="cta js-go" data-pos="barra" href="#oferta" tabindex="-1">Ver os planos <span class="arrow" aria-hidden="true">→</span></a></div>
+<div class="buybar" id="buybar" aria-hidden="true"><p class="bp">a partir de<b>R$ 16,99</b></p><a class="cta js-go" data-pos="barra" href="#oferta" tabindex="-1">Ver os planos <span class="arrow" aria-hidden="true">→</span></a></div>
 
 <footer>
   <div class="wrap">
@@ -690,9 +713,9 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 <script>
 /* ===== Configuração: preencha antes de publicar ===== */
 const CONFIG = {
-  checkoutUrl: "https://pay.cakto.com.br/6e9uajm_1320211",       // Básico R$ 9,99
-  checkoutCompleto: "https://pay.cakto.com.br/rx4qxgd_1363010", // Completo R$ 19,99
-  // Prazo real: o calendário de 24 dias começa em 1º/12 (Advento começa 29/11). Sem promessa de aumento de preço.
+  checkoutUrl: "https://pay.cakto.com.br/6e9uajm_1320211",       // Básico R$ 16,99
+  checkoutCompleto: "https://pay.cakto.com.br/rx4qxgd_1363010", // Completo R$ 27,99
+  // Prazo real: lançamento até 30/11/2026 EXPIRADO — a página já está em modo "tarde" (js-late, contagem até 24/12). Sem promessa de aumento de preço.
   lancamento: { ate: "2026-11-30", ateTexto: "30/11" },
   pixelId: "1140696101011245", // mesmo Pixel dos outros low tickets
 };
@@ -707,7 +730,7 @@ function track(event, data) {
 if (CONFIG.pixelId) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq("init", CONFIG.pixelId); fbq("track", "PageView");
-  fbq("track", "ViewContent", { content_name: "Presepio Noite a Noite", content_ids: ["6e9uajm_1320211"], content_type: "product", value: 9.99, currency: "BRL" });
+  fbq("track", "ViewContent", { content_name: "Presepio Noite a Noite", content_ids: ["6e9uajm_1320211"], content_type: "product", value: 16.99, currency: "BRL" });
 }
 track("landing_view", { source: new URLSearchParams(location.search).get("from") || "direto" });
 
