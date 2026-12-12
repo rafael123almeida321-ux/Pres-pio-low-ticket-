@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- REVISÃO 2026-12-08: modo "tarde" — contagem p/ o Natal no hero, ritmos 12/6/1 noite antes dos planos, preços R$ 16,99 / R$ 27,99, duas peças por noite até o Natal. Checkouts Cakto e Pixel mantidos. -->
+<!-- REVISÃO 2026-12-12: chamada das 12 noites (começa 13/12), prova social de compradoras e polimento mobile. Revisão anterior 2026-12-08: modo "tarde" — contagem p/ o Natal no hero, ritmos 12/6/1 noite antes dos planos, preços R$ 16,99 / R$ 27,99, duas peças por noite até o Natal. Checkouts Cakto e Pixel mantidos. -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -369,6 +369,31 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 .hero-text>*:nth-child(7){animation-delay:.32s}
 .hero-count{display:inline-flex;align-items:center;gap:8px;background:rgba(231,190,69,.16);border:1px solid rgba(231,190,69,.55);color:#F4E8D2;font-weight:800;font-size:14.5px;padding:8px 14px;border-radius:999px;margin:0 0 14px}
 .hero-count b{color:var(--ouro-claro);font-family:var(--display);font-size:18px}
+
+/* PROVA SOCIAL */
+.prova{background:linear-gradient(180deg,var(--papel),var(--creme))}
+.prova .eyebrow{justify-content:center}
+.prova h2{text-align:center}
+.prova-sub{text-align:center;color:var(--tinta-2);max-width:620px;margin:10px auto 0}
+.prova-grid{display:grid;gap:16px;margin-top:28px}
+.prova-card{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:20px;box-shadow:0 12px 30px rgba(43,33,24,.08);display:flex;flex-direction:column;gap:12px}
+.prova-head{display:flex;align-items:center;gap:12px}
+.prova-ava{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--noite);color:var(--ouro-claro);font-family:var(--display);font-weight:800;font-size:20px;flex:0 0 auto;box-shadow:0 0 0 3px var(--creme),0 0 0 5px var(--ouro)}
+.prova-head b{font-size:18px;color:var(--verde);display:block;line-height:1.15}
+.prova-head span{font-size:13.5px;color:var(--tinta-2)}
+.prova-card blockquote{margin:0;background:var(--creme);border:1px solid var(--linha);border-radius:4px 16px 16px 16px;padding:13px 15px;color:var(--tinta);font-size:16px;line-height:1.5}
+.prova-cta{margin-top:28px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.prova-cta small{color:var(--tinta-2);font-size:14.5px}
+@media (min-width:860px){.prova-grid{grid-template-columns:repeat(3,1fr);align-items:start}}
+@media (max-width:759px){
+  .hero-actions{align-items:stretch}
+  .hero-actions .cta{width:100%;font-size:17.5px;padding:17px 18px}
+  .price-line{text-align:center;font-size:15.5px}
+  .price-line b{font-size:19px;color:var(--ouro-claro)}
+  .trust-chips{justify-content:center}
+  .valuebar{font-size:11.5px;letter-spacing:.05em}
+  .prova-cta .cta{width:100%}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -378,11 +403,11 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 <body>
 
 <div class="topbar js-launch" hidden role="note">O Advento começa domingo. Para começar o calendário em <b>1º de dezembro</b>, garanta até 30/11 · faltam <b class="js-cd-txt">--</b></div>
-<div class="topbar js-late" hidden role="note">Faltam <b class="js-noites">--</b> noites para o Natal. Ainda dá tempo de começar hoje.</div>
+<div class="topbar js-late" hidden role="note"><span class="js-12noites">Comece amanhã: <b>12 noites até o Natal</b>, 2 peças por noite.</span></div>
 <div class="review" id="review" hidden>Versão de revisão: o link do checkout ainda não foi configurado.</div>
 
 <!-- HERO -->
-<div class="valuebar">82 páginas<i>•</i>24 peças<i>•</i>4 bônus<i>•</i>Comece hoje</div>
+<div class="valuebar">82 páginas<i>•</i>24 peças<i>•</i>4 bônus<i>•</i>12 noites a partir de 13/12</div>
 <header class="hero" id="topo">
   <div class="sky" aria-hidden="true">
     <i style="left:6%;top:12%"></i><i style="left:18%;top:30%;animation-delay:1s"></i><i style="left:31%;top:8%;animation-delay:2s"></i>
@@ -392,14 +417,14 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
   <div class="wrap hero-grid">
     <div class="hero-text">
       <p class="eyebrow">Presépio Noite a Noite</p>
-      <p class="hero-count js-late" hidden>✦ Faltam <b class="js-noites">17</b> noites para o Natal — ainda dá tempo de começar hoje.</p>
+      <p class="hero-count js-late" hidden>✦ <span class="js-12noites">Comece amanhã: <b>12 noites até o Natal</b>, 2 peças por noite</span></p>
       <h1 id="h1">Seu filho sabe tudo sobre o Papai Noel. <span class="dor2">E sobre o Menino Jesus?</span></h1>
       <figure class="hero-shot"><div class="vsl" id="vsl"><video id="vslVideo" src="img/vsl.mp4" poster="img/vsl-poster.webp" width="540" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: a família recorta as peças e monta o presépio noite a noite"></video><button type="button" class="som" id="vslSom">🔊 Ouvir</button><span class="tag">Montagem ilustrativa</span></div></figure>
-      <p class="lead" id="lead">Esse Natal, tenha um plano pronto: um presépio de papel que vocês montam duas peças por noite até o Natal, contando a história do nascimento de Jesus. Comece hoje — na primeira noite, leiam os dias que já passaram e montem essas peças de uma vez. É só imprimir e começar.</p>
+      <p class="lead" id="lead">Um presépio de papel para montar em família, contando a história do nascimento de Jesus: <b>12 noites a partir de 13/12, 2 peças e 2 dias do devocional por noite</b>, até o presépio ficar completo na noite de Natal. É só imprimir e começar.</p>
       <p class="tagline">Duas peças por noite até o Natal. Um pedaço da história de cada vez.</p>
       <div class="hero-actions">
         <a class="cta js-go" data-pos="hero" href="#oferta">Quero um Natal com Jesus no centro <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="price-line">A partir de <b>R$ 16,99</b> · pagamento único · PDF para imprimir em casa<span class="js-launch" hidden><br>Garanta até <span class="js-ate"></span> para começar junto, em 1º de dezembro.</span></p>
+        <p class="price-line">A partir de <b>R$ 16,99 no Pix</b> · pagamento único · PDF para imprimir em casa<span class="js-launch" hidden><br>Garanta até <span class="js-ate"></span> para começar junto, em 1º de dezembro.</span></p>
         <div class="trust-chips"><span>📄 PDF para imprimir</span><span>💳 Pagamento único</span><span>🛡️ Garantia de 7 dias</span></div>
       </div>
     </div>
@@ -432,7 +457,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
   document.documentElement.classList.add('v-celular');
   var s=function(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;};
   s('h1','Seu filho não larga o celular… <span class="dor2">nem no Natal?</span>');
-  s('lead','Esse ano pode ser diferente. Troque a tela por um presépio de papel que vocês montam juntos, duas peças por noite até o Natal, contando a história do nascimento de Jesus. É só imprimir e começar hoje à noite.');
+  s('lead','Esse ano pode ser diferente. Troque a tela por um presépio de papel que vocês montam juntos: 12 noites a partir de 13/12, 2 peças por noite, contando a história do nascimento de Jesus. É só imprimir e começar.');
   s('adH2','Esse ano, menos tela e mais Natal.');
   s('adAntes','Ele no celular. E ninguém lembrou do aniversariante.');
 }catch(e){}})();
@@ -562,6 +587,36 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 
 
 
+<!-- PROVA SOCIAL -->
+<section class="prova" id="quem-ja-comprou">
+  <div class="wrap">
+    <p class="eyebrow">Quem já comprou</p>
+    <h2>Famílias que já começaram as noites do presépio</h2>
+    <p class="prova-sub">Mensagens de mães que compraram o kit e contaram como foi a primeira noite em casa.</p>
+    <div class="prova-grid">
+      <article class="prova-card">
+        <div class="prova-head"><span class="prova-ava" aria-hidden="true">C</span><div><b>Clara</b><span>comprou o Presépio Noite a Noite</span></div></div>
+        <blockquote>Já baixei! Achei muito lindo, principalmente a proposta de fazer uma atividade por noite com as crianças.</blockquote>
+        <blockquote>Ontem já fizemos a primeira atividade! Meu filho ficou superempolgado e ainda perguntou se hoje teria outra.</blockquote>
+      </article>
+      <article class="prova-card">
+        <div class="prova-head"><span class="prova-ava" aria-hidden="true">C</span><div><b>Camila</b><span>comprou o Presépio Noite a Noite</span></div></div>
+        <blockquote>Fizemos ontem depois do jantar. Minha filha tem 6 anos e ficou encantada. Ela quis saber toda a história do nascimento de Jesus.</blockquote>
+        <blockquote>Gostei porque não é só mais uma atividade pra criança ficar ocupada. É algo que a gente consegue fazer junto e conversar sobre o verdadeiro sentido do Natal.</blockquote>
+      </article>
+      <article class="prova-card">
+        <div class="prova-head"><span class="prova-ava" aria-hidden="true">J</span><div><b>Juliana</b><span>comprou o Presépio Noite a Noite</span></div></div>
+        <blockquote>Fizemos ontem e meus dois pequenos amaram. Eles ficaram super empolgados com a história de Jesus!</blockquote>
+        <blockquote>Achei incrível, porque é algo que a gente consegue fazer junto, e ainda ensinar o verdadeiro sentido do Natal.</blockquote>
+      </article>
+    </div>
+    <div class="prova-cta">
+      <a class="cta js-go" data-pos="prova-social" href="#oferta">Quero começar as 12 noites <span class="arrow" aria-hidden="true">→</span></a>
+      <small>A partir de <b>R$ 16,99 no Pix</b> · pagamento único · garantia de 7 dias</small>
+    </div>
+  </div>
+</section>
+
 <!-- OFERTA: 2 PLANOS -->
 <section class="oferta" id="oferta">
   <div class="wrap">
@@ -569,7 +624,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
     <h2 style="text-align:center">O presépio está nos dois planos</h2>
     <p class="planos-sub">Escolha entre levar o kit da família ou receber também os jogos, o teatrinho e a licença para usar com a turma.</p>
     <p class="launch js-launch planos-aviso" hidden>O calendário de 24 dias começa em <b>1º de dezembro</b>. Garanta até <b class="js-ate"></b> para imprimir com calma e começar junto.</p>
-    <p class="launch js-late planos-aviso" hidden>Começando hoje? Na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez. Depois, sigam duas peças por noite até o Natal. O ritmo de 12 noites começa em 13/12 — duas peças por noite e o presépio fica completo na noite de Natal. Também dá o ritmo de 6 noites, com quatro peças por noite.</p>
+    <p class="launch js-late planos-aviso" hidden><b>12 noites a partir de 13/12:</b> 2 peças e 2 dias do devocional por noite, com o presépio completo na noite de Natal.</p>
     <p class="planos-sub">Escolha o ritmo que cabe na sua semana — em todos, o presépio fica completo na noite de Natal.</p>
     <div class="ritmos-grid" style="max-width:980px;margin:0 auto 26px;text-align:left">
       <div class="ritmo"><p class="n">Hoje</p><h3>Comece hoje</h3><p>Na primeira noite, leiam os dias que já passaram e montem essas peças de uma vez. Depois, duas por noite até o Natal (24/12).</p></div>
@@ -808,6 +863,10 @@ track("landing_view", { source: new URLSearchParams(location.search).get("from")
       const hojeSP = new Date(Date.now() - 3 * 36e5); // data em São Paulo (UTC-3)
       const noites = 24 - hojeSP.getUTCDate() + 1;
       document.querySelectorAll(".js-noites").forEach(e => e.textContent = noites);
+      const diaSP = hojeSP.getUTCDate(), mesSP = hojeSP.getUTCMonth() + 1;
+      if (mesSP === 12 && diaSP <= 12) document.querySelectorAll(".js-12noites").forEach(e => e.innerHTML = "Comece amanhã: <b>12 noites até o Natal</b>, 2 peças por noite");
+      else if (mesSP === 12 && diaSP === 13) document.querySelectorAll(".js-12noites").forEach(e => e.innerHTML = "Começa hoje: <b>12 noites até o Natal</b>, 2 peças por noite");
+      else if (mesSP === 12 && diaSP > 13 && diaSP < 24) document.querySelectorAll(".js-12noites").forEach(e => e.innerHTML = "Faltam <b>" + (24 - diaSP + 1) + " noites para o Natal</b> — ainda dá tempo de começar hoje");
       if (noites <= 1) document.querySelectorAll(".topbar.js-late").forEach(e => e.innerHTML = "Hoje é a noite de Natal: imprima e montem o presépio juntos, numa noite especial.");
       const tick2 = () => {
         const ms = natal - Date.now();
