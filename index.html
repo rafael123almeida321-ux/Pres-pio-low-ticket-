@@ -242,16 +242,15 @@ body.has-buybar footer{padding-bottom:96px}
 /* PLANOS */
 .planos-sub{text-align:center;color:var(--tinta-2);max-width:620px;margin:8px auto 18px}
 .planos-aviso{display:block;text-align:center;max-width:620px;margin:0 auto 18px}
-.planos{display:grid;gap:18px;max-width:980px;margin:0 auto;align-items:start}
+.planos{display:grid;gap:18px;max-width:560px;margin:0 auto;align-items:start}
 .plano{background:#fff;border:2px solid var(--linha);border-radius:22px;padding:26px 20px;box-shadow:0 14px 36px rgba(43,33,24,.10);position:relative;text-align:center}
-.plano.basico{border:3px solid var(--ouro);box-shadow:0 22px 54px rgba(43,33,24,.18);background:linear-gradient(180deg,#FFFDF7,#fff)}
+.plano.unico{border:3px solid var(--ouro);box-shadow:0 22px 54px rgba(43,33,24,.18);background:linear-gradient(180deg,#FFFDF7,#fff)}
 .plano-selo{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--vinho);color:#FFF6E6;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;white-space:nowrap}
 .plano-tag{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--vinho);margin:0}
 .plano h3{font-size:26px;margin:4px 0 6px}
 .plano-desc{color:var(--tinta-2);font-size:15.5px;margin:0 0 6px}
 .plano img{border-radius:12px;margin:10px 0 4px}
 .plano .price{font-family:var(--display);font-weight:800;font-size:56px;color:var(--verde);line-height:1;margin:10px 0 0}
-.plano.completo .price{font-size:46px;color:var(--tinta)}
 .plano-ancora{font-size:15px;font-weight:700;color:var(--vinho);margin:6px auto 0;max-width:320px}
 .plano-friccao{font-size:13.5px;color:var(--tinta-2);margin:0 0 12px}
 .plano .price small{font-size:22px;vertical-align:top;position:relative;top:8px;margin-right:4px}
@@ -266,7 +265,7 @@ body.has-buybar footer{padding-bottom:96px}
 .cta-sec{background:#fff;border:2px solid var(--verde);color:var(--verde);box-shadow:none;text-shadow:none;font-size:17px}
 .cta-sec:hover{box-shadow:none;background:#F3F7F4}
 .planos-seta{text-align:center;font-weight:800;color:var(--vinho);margin:2px 0 6px}
-@media (min-width:860px){.planos{grid-template-columns:1fr 1fr;gap:26px}.planos-seta{display:none}.plano.basico{margin-top:-8px}}
+@media (min-width:860px){.planos-seta{display:none}}
 .upgrade{border:3px solid var(--ouro);border-radius:22px;padding:28px 22px 20px;max-width:440px;width:calc(100% - 28px);text-align:center;background:#FFFDF7;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .upgrade::backdrop{background:rgba(20,28,50,.65)}
 .upgrade h3{font-size:24px;margin:6px 0 8px}
@@ -418,11 +417,11 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <p class="hero-count js-late" hidden>✦ <span class="js-12noites">Comece amanhã: <b>12 noites até o Natal</b>, 2 peças por noite</span></p>
       <h1 id="h1">Mais um Natal com ele grudado no celular… <span class="dor2">sem saber quem é o aniversariante?</span></h1>
       <figure class="hero-shot"><div class="vsl" id="vsl"><video id="vslVideo" src="img/vsl.mp4" poster="img/vsl-poster.webp" width="540" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo: a família recorta as peças e monta o presépio noite a noite"></video><button type="button" class="som" id="vslSom">🔊 Ouvir</button><span class="tag">Montagem ilustrativa</span></div></figure>
-      <p class="lead" id="lead">2 peças por noite, 15 minutinhos sem tela — e na véspera o presépio está completo. A partir de R$ 16,99 no Pix. <b>Faltam <span class="js-noites">11</span> noites pro Natal — começando hoje, monte as peças que já passaram na primeira noite e siga 2 por noite</b>, contando a história do nascimento de Jesus até o Menino chegar à manjedoura. É só imprimir e começar.</p>
+      <p class="lead" id="lead">2 peças por noite, 15 minutinhos sem tela — e na véspera o presépio está completo. R$ 16,99 no Pix. <b>Faltam <span class="js-noites">11</span> noites pro Natal — começando hoje, monte as peças que já passaram na primeira noite e siga 2 por noite</b>, contando a história do nascimento de Jesus até o Menino chegar à manjedoura. É só imprimir e começar.</p>
       <p class="tagline">12 noites. 24 peças. Um Natal que ele vai lembrar pra sempre.</p>
       <div class="hero-actions">
         <a class="cta js-go" data-pos="hero" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a>
-        <p class="price-line">A partir de <b>R$ 16,99 no Pix</b> · pagamento único · PDF para imprimir em casa<span class="js-launch" hidden><br>Garanta até <span class="js-ate"></span> para começar junto, em 1º de dezembro.</span></p>
+        <p class="price-line"><b>R$ 16,99 no Pix</b> · pagamento único · PDF para imprimir em casa<span class="js-launch" hidden><br>Garanta até <span class="js-ate"></span> para começar junto, em 1º de dezembro.</span></p>
         <div class="trust-chips"><span>📄 PDF para imprimir</span><span>💳 Pagamento único</span><span>🛡️ Garantia de 7 dias</span></div>
       </div>
     </div>
@@ -526,7 +525,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
         </figure>
       </div>
     </div>
-    <div class="mid-cta"><a class="cta js-go" data-pos="como" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a><small>A partir de R$ 16,99 no Pix · pagamento único · PDF para imprimir</small></div>
+    <div class="mid-cta"><a class="cta js-go" data-pos="como" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a><small>R$ 16,99 no Pix · pagamento único · PDF para imprimir</small></div>
   </div>
 </section>
 
@@ -557,7 +556,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
         <div><span class="num">08</span><h3>Guia de uso</h3><p>Como imprimir, que papel usar e os ritmos pra começar mesmo se você chegou agora: 12 noites, 6 noites ou uma noite especial.</p></div></li>
     </ul>
     <p class="disclaimer">Imagens de páginas reais do kit. Produto digital em PDF A4: impressão, papel e materiais não estão inclusos.</p>
-    <div class="mid-cta"><a class="cta js-go" data-pos="materiais" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a><small>+ 4 bônus · a partir de R$ 16,99 no Pix · pagamento único</small></div>
+    <div class="mid-cta"><a class="cta js-go" data-pos="materiais" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a><small>+ 4 bônus · R$ 16,99 no Pix · pagamento único</small></div>
   </div>
 </section>
 
@@ -598,7 +597,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
     </div>
     <div class="prova-cta">
       <a class="cta js-go" data-pos="prova-social" href="#oferta">Quero viver isso com meus filhos <span class="arrow" aria-hidden="true">→</span></a>
-      <small>A partir de <b>R$ 16,99 no Pix</b> · pagamento único · garantia de 7 dias</small>
+      <small><b>R$ 16,99 no Pix</b> · pagamento único · garantia de 7 dias</small>
     </div>
   </div>
 </section>
@@ -608,7 +607,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
   <div class="wrap">
     <p class="eyebrow" style="justify-content:center">Não deixa pra depois</p>
     <h2 style="text-align:center">O Natal não espera. Faltam <span class="js-noites">11</span> noites — ainda dá tempo de começar hoje.</h2>
-    <p class="planos-sub">Se você deixar pra semana que vem, o ritual das 12 noites não cabe mais. Começando agora, são 2 peças por noite até o presépio ficar completo na noite de Natal. O presépio está nos dois planos — escolha o seu e comece.</p>
+    <p class="planos-sub">Se você deixar pra semana que vem, o ritual das 12 noites não cabe mais. Começando agora, são 2 peças por noite até o presépio ficar completo na noite de Natal. É uma oferta só, com tudo incluso — comece hoje.</p>
     <p class="launch js-launch planos-aviso" hidden>O calendário de 24 dias começa em <b>1º de dezembro</b>. Garanta até <b class="js-ate"></b> para imprimir com calma e começar junto.</p>
     <p class="launch js-late planos-aviso" hidden><b>Comece hoje — faltam <span class="js-noites">11</span> noites:</b> na primeira noite, monte as peças e leia os dias que já passaram; depois, 2 peças e 2 dias do devocional por noite, com o presépio completo na noite de Natal.</p>
     <p class="planos-sub">Daqui a poucos anos ele não vai mais querer montar nada com você. <b>Esse Natal, ele ainda quer.</b> Escolha o ritmo que cabe na sua semana — em todos, o presépio fica completo na noite de Natal.</p>
@@ -618,16 +617,15 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <div class="ritmo"><p class="n">6</p><h3>6 noites</h3><p>Pra última semana: quatro peças por noite e complete até 24/12. Melhor corrido do que mais um Natal sem nada.</p></div>
       <div class="ritmo"><p class="n">1</p><h3>1 noite especial</h3><p>Monte tudo de uma vez na véspera de Natal, com a história completa. Última chance de não deixar esse Natal passar em branco.</p></div>
     </div>
-    <p class="planos-sub"><b>O presépio de 24 peças e o devocional estão nos dois kits.</b></p>
     <div class="planos">
-      <article class="plano basico">
-        <p class="plano-selo">Comece por aqui</p>
-        <p class="plano-tag">Básico</p>
-        <h3>Kit da Família</h3>
-        <p class="plano-desc">Presépio Noite a Noite: 24 peças, duas por cada noite — mais devocional e 4 bônus. Tudo pra viver as 12 noites em família.</p>
+      <article class="plano unico">
+        <p class="plano-selo">Kit completo</p>
+        <p class="plano-tag">Oferta única</p>
+        <h3>Presépio Noite a Noite — Kit Completo</h3>
+        <p class="plano-desc">Tudo incluso: o presépio de 24 peças, o devocional, teatrinho, jogos, licença para turma e os 4 bônus. O Natal inteiro, sem faltar nada.</p>
         <img src="img/mockup-kit.webp" width="1400" height="1000" loading="lazy" alt="Kit Presépio Noite a Noite: peças do presépio para recortar, capa, devocional, cartões-noite, bônus e o PDF aberto no celular">
         <p class="price"><small>R$</small>16,99</p>
-        <p class="once">pagamento único</p>
+        <p class="once">pagamento único no Pix</p>
         <p class="plano-ancora">menos de R$ 1,50 por noite de Natal em família</p>
         <ul>
           <li><b>Presépio Noite a Noite: 24 peças, duas por cada noite</b>, coloridas e para colorir</li>
@@ -636,23 +634,6 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
           <li>24 cartões com a história de cada noite</li>
           <li>Cenário de Belém, roteiro e calendário de 24 dias</li>
           <li class="b"><b>4 bônus:</b> História para Colorir, Cartões da Ceia, Versão para os Pequenininhos e Certificado</li>
-          <li class="x">Teatrinho, jogos e licença para turma: só no Completo ↓</li>
-        </ul>
-        <p class="plano-friccao">PDF para imprimir em casa ou na papelaria · chega no seu e-mail na hora · garantia de 7 dias</p>
-        <a class="cta cta-sec wide js-basico" data-pos="plano-basico" href="#oferta">Quero o Básico — começar agora</a>
-      </article>
-      <p class="planos-seta" aria-hidden="true">Por só R$ 11 a mais, veja o Completo ↓</p>
-      <article class="plano completo">
-        <p class="plano-tag">Completo</p>
-        <h3>Kit Completo</h3>
-        <p class="plano-desc">O presépio completo e tudo do Básico, mais jogos, teatrinho e uso com a turma — o Natal inteiro, sem faltar nada.</p>
-        <img src="img/mockup-completo.webp" width="1400" height="1000" loading="lazy" alt="Páginas do Kit Completo: teatrinho, jogo da memória, trilha e roteiro para turma">
-        <p class="price"><small>R$</small>27,99</p>
-        <p class="once">pagamento único</p>
-        <p class="plano-ancora">tudo do Básico + teatrinho, jogos e licença para turma, por +R$ 11</p>
-        <ul>
-          <li><b>Presépio Noite a Noite: 24 peças, duas por cada noite</b></li>
-          <li><b>Tudo do plano Básico</b></li>
           <li class="g"><b>Teatrinho do Presépio:</b> 12 fantoches de palito e roteiro com falas para apresentar na noite de Natal</li>
           <li class="g"><b>Jogo da Memória:</b> 24 pares com as peças do presépio</li>
           <li class="g"><b>Trilha até Belém:</b> jogo de tabuleiro de Nazaré até a manjedoura, com pinos e dado</li>
@@ -660,31 +641,16 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
           <li class="g"><b>Kit Turma e Catequese:</b> licença para usar com uma turma de até 40 crianças e roteiro de 4 encontros no Advento</li>
         </ul>
         <p class="plano-friccao">PDF para imprimir em casa ou na papelaria · chega no seu e-mail na hora · garantia de 7 dias</p>
-        <a class="cta wide js-completo" data-pos="plano-completo" href="#oferta">Quero o Completo — começar agora <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="cta wide js-completo" data-pos="oferta-unica" href="#oferta">Quero o kit completo por R$ 16,99 <span class="arrow" aria-hidden="true">→</span></a>
       </article>
     </div>
     <p class="cd-label js-launch" hidden>Para começar em 1º de dezembro, faltam:</p>
     <p class="cd-label js-late" hidden>Para a noite de Natal, faltam:</p>
     <div class="cd js-launch js-late" hidden aria-live="off"><span><b class="js-d">0</b>dias</span><span><b class="js-h">00</b>horas</span><span><b class="js-m">00</b>min</span><span><b class="js-s">00</b>seg</span></div>
-    <p class="pay" style="text-align:center">Pagamento único pela Cakto, no Pix ou no cartão. Os arquivos chegam no seu e-mail logo depois da confirmação — dá pra imprimir e começar hoje mesmo. Garantia de 7 dias nos dois planos.</p>
+    <p class="pay" style="text-align:center">Pagamento único pela Cakto, no Pix ou no cartão. Os arquivos chegam no seu e-mail logo depois da confirmação — dá pra imprimir e começar hoje mesmo. Garantia de 7 dias.</p>
   </div>
 </section>
 
-<dialog id="upgrade" class="upgrade" aria-labelledby="upTitle">
-  <button type="button" class="up-x" id="upX" aria-label="Fechar">×</button>
-  <p class="plano-tag">Antes de continuar</p>
-  <h3 id="upTitle">Leve o Completo por só R$ 11 a mais</h3>
-  <p class="up-desc">Com o Básico você leva o presépio e o devocional. Com o Completo, sua família também recebe:</p>
-  <ul>
-    <li>🎭 Teatrinho do Presépio para a noite de Natal</li>
-    <li>🧩 Jogo da Memória com 24 pares</li>
-    <li>🎲 Trilha até Belém, jogo de tabuleiro</li>
-    <li>🎁 Cartões e Etiquetas de Presente</li>
-    <li>⛪ Licença para usar com a turma ou a catequese</li>
-  </ul>
-  <a class="cta wide js-completo" data-pos="popup-completo" href="#oferta">Quero o Completo por R$ 27,99</a>
-  <a class="up-cont js-basico-go" data-pos="popup-basico" href="#oferta">Quero o Básico por R$ 16,99</a>
-</dialog>
 
 <!-- GARANTIA -->
 <section class="garantia" style="padding-top:0">
@@ -708,7 +674,7 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <details class="ficha"><summary>Ficha técnica: formato, páginas, idade e o que você vai precisar</summary><dl>
       <div class="row"><dt>Formato</dt><dd>PDF em A4, para imprimir em casa, na gráfica ou na papelaria.</dd></div>
       <div class="row"><dt>Presépio</dt><dd>Presépio Noite a Noite: 24 peças, duas por cada noite, em duas versões: colorida e para colorir.</dd></div>
-      <div class="row"><dt>Páginas</dt><dd>Plano Básico: 82 páginas (presépio com 17, peças novas com 14, devocional com 38 e bônus com 13). Plano Completo: mais 19 páginas de jogos, teatrinho, cartões de presente e kit para turma.</dd></div>
+      <div class="row"><dt>Páginas</dt><dd>101 páginas no total: presépio com 17, peças novas com 14, devocional com 38, bônus com 13 e mais 19 páginas de jogos, teatrinho, cartões de presente e kit para turma.</dd></div>
       <div class="row"><dt>Devocional</dt><dd>24 dias, com 24 orações e 12 atividades.</dd></div>
       <div class="row"><dt>Idade</dt><dd>De 3 a 9 anos, com um adulto junto. O Bônus 3 atende crianças de 2 a 4 anos.</dd></div>
       <div class="row"><dt>Você vai precisar</dt><dd>Impressora, papel (180 g recomendado para as peças), tesoura sem ponta e, se quiser, cola e lápis de cor.</dd></div>
@@ -723,9 +689,9 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
       <details><summary>Para qual idade é?</summary><p>De 3 a 9 anos, com um adulto lendo e recortando junto. Para crianças de 2 a 4 anos, use o bônus Versão para os Pequenininhos.</p></details>
       <details><summary>Serve para católicos e evangélicos?</summary><p>Sim. As histórias seguem os textos de Lucas e Mateus em linguagem cristã para qualquer igreja. Quando um detalhe vem da tradição, como o boi e o jumentinho, o cartão avisa.</p></details>
       <details><summary>Comprei depois de 1º de dezembro. Ainda dá tempo?</summary><p>Dá, sim. O jeito mais simples: na primeira noite, leiam juntos os dias que já passaram e montem essas peças de uma vez; depois sigam duas peças por noite até o Natal. Também dá para usar o ritmo de 6 noites (quatro peças por noite) ou uma noite especial, montando tudo de uma vez. O PDF chega na hora, então você pode imprimir e começar hoje mesmo. Só não deixa pra depois do Natal: aí, a memória que fica é a de mais um ano que passou.</p></details>
-      <details><summary>Posso usar na escola ou na igreja?</summary><p>Sim, com o plano Completo. Ele inclui a licença para usar com uma turma, grupo de catequese ou escola dominical de até 40 crianças, e um roteiro de 4 encontros para o Advento. O plano Básico é para uso da sua família.</p></details>
-      <details><summary>Qual a diferença entre os planos?</summary><p>O presépio de 24 peças, o devocional e os 4 bônus estão nos dois. O Completo acrescenta o Teatrinho do Presépio, o Jogo da Memória, a Trilha até Belém, os Cartões e Etiquetas de Presente e a licença para turma e catequese.</p></details>
-      <details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único: R$ 16,99 no Básico ou R$ 27,99 no Completo.</p></details>
+      <details><summary>Posso usar na escola ou na igreja?</summary><p>Sim. O kit inclui a licença para usar com uma turma, grupo de catequese ou escola dominical de até 40 crianças, e um roteiro de 4 encontros para o Advento.</p></details>
+      <details><summary>O que vem no kit?</summary><p>Tudo junto, numa oferta só: o presépio de 24 peças, o devocional de 24 dias, os 4 bônus, o Teatrinho do Presépio, o Jogo da Memória, a Trilha até Belém, os Cartões e Etiquetas de Presente e a licença para turma e catequese.</p></details>
+      <details><summary>Tem mensalidade?</summary><p>Não. É um pagamento único de R$ 16,99 pelo kit completo.</p></details>
     </div>
   </div>
 </section>
@@ -738,11 +704,11 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
     <h2>Daqui a um ano, o que ele vai lembrar desse Natal?</h2>
     <p class="tagline">O celular, ele esquece. As noites montando o presépio com você, ele guarda pra sempre. Faltam <span class="js-noites">11</span> noites — começando hoje, ainda dá tempo.</p>
     <a class="cta js-go" data-pos="final" href="#oferta">Quero montar com meus filhos <span class="arrow" aria-hidden="true">→</span></a>
-    <p class="trust">A partir de R$ 16,99 no Pix · arquivos para imprimir · garantia de 7 dias · pagamento pela Cakto</p>
+    <p class="trust">R$ 16,99 no Pix · arquivos para imprimir · garantia de 7 dias · pagamento pela Cakto</p>
   </div>
 </section>
 
-<div class="buybar" id="buybar" aria-hidden="true"><p class="bp">a partir de<b>R$ 16,99</b></p><a class="cta js-go" data-pos="barra" href="#oferta" tabindex="-1">Quero começar agora <span class="arrow" aria-hidden="true">→</span></a></div>
+<div class="buybar" id="buybar" aria-hidden="true"><p class="bp">kit completo<b>R$ 16,99</b></p><a class="cta js-go" data-pos="barra" href="#oferta" tabindex="-1">Quero começar agora <span class="arrow" aria-hidden="true">→</span></a></div>
 
 <footer>
   <div class="wrap">
@@ -758,8 +724,8 @@ dialog .close{display:block;margin:12px auto 0;background:var(--ouro-claro);bord
 <script>
 /* ===== Configuração: preencha antes de publicar ===== */
 const CONFIG = {
-  checkoutUrl: "https://pay.cakto.com.br/6e9uajm_1320211",       // Básico R$ 16,99
-  checkoutCompleto: "https://pay.cakto.com.br/rx4qxgd_1363010", // Completo R$ 27,99
+  checkoutUrl: "https://pay.cakto.com.br/rx4qxgd_1363010",       // Kit Completo R$ 16,99 (oferta única)
+  checkoutCompleto: "https://pay.cakto.com.br/rx4qxgd_1363010", // Kit Completo R$ 16,99 (oferta única)
   // Prazo real: lançamento até 30/11/2026 EXPIRADO — a página já está em modo "tarde" (js-late, contagem até 24/12). Sem promessa de aumento de preço.
   lancamento: { ate: "2026-11-30", ateTexto: "30/11" },
   pixelId: "1140696101011245", // mesmo Pixel dos outros low tickets
@@ -775,7 +741,7 @@ function track(event, data) {
 if (CONFIG.pixelId) {
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq("init", CONFIG.pixelId); fbq("track", "PageView");
-  fbq("track", "ViewContent", { content_name: "Presepio Noite a Noite", content_ids: ["6e9uajm_1320211"], content_type: "product", value: 16.99, currency: "BRL" });
+  fbq("track", "ViewContent", { content_name: "Presepio Noite a Noite", content_ids: ["rx4qxgd_1363010"], content_type: "product", value: 16.99, currency: "BRL" });
 }
 track("landing_view", { source: new URLSearchParams(location.search).get("from") || "direto" });
 
@@ -783,48 +749,22 @@ track("landing_view", { source: new URLSearchParams(location.search).get("from")
 (function () {
   const allowed = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","src","sck"];
   const here = new URLSearchParams(location.search);
-  function checkoutHref() {
-    if (!CONFIG.checkoutUrl) return "#oferta";
-    const u = new URL(CONFIG.checkoutUrl);
-    allowed.forEach(k => { if (here.get(k)) u.searchParams.set(k, here.get(k)); });
-    return u.toString();
-  }
   function hrefFor(url) {
     if (!url) return "#oferta";
     const u = new URL(url);
     allowed.forEach(k => { if (here.get(k)) u.searchParams.set(k, here.get(k)); });
     return u.toString();
   }
-  // CTAs gerais: levam até os planos
+  // CTAs gerais: levam até a oferta
   document.querySelectorAll(".js-go").forEach(a => {
     a.href = "#oferta";
     a.addEventListener("click", () => track("cta_click", { position: a.dataset.pos }));
   });
-  // Completo
+  // Oferta única: botão direto pro checkout do Kit Completo, sem pop-up
   document.querySelectorAll(".js-completo").forEach(a => {
     a.href = hrefFor(CONFIG.checkoutCompleto);
     a.addEventListener("click", () => track("plano_click", { plano: "completo", position: a.dataset.pos }));
   });
-  // Básico: primeiro mostra o pop-up do Completo (uma vez); depois segue para o checkout
-  const dlg = document.getElementById("upgrade");
-  document.querySelectorAll(".js-basico-go").forEach(a => {
-    a.href = hrefFor(CONFIG.checkoutUrl);
-    a.addEventListener("click", () => track("plano_click", { plano: "basico", position: a.dataset.pos }));
-  });
-  let viuUp = false;
-  document.querySelectorAll(".js-basico").forEach(a => {
-    a.href = hrefFor(CONFIG.checkoutUrl);
-    a.addEventListener("click", e => {
-      if (!viuUp && dlg && typeof dlg.showModal === "function" && CONFIG.checkoutCompleto) {
-        e.preventDefault(); viuUp = true; dlg.showModal(); track("upsell_view", { position: a.dataset.pos }); return;
-      }
-      track("plano_click", { plano: "basico", position: a.dataset.pos });
-    });
-  });
-  if (dlg) {
-    document.getElementById("upX").addEventListener("click", () => dlg.close());
-    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  }
   if (!CONFIG.checkoutUrl) document.getElementById("review").hidden = false;
   const L = CONFIG.lancamento;
   if (L && L.ate && new Date() <= new Date(L.ate + "T23:59:59-03:00")) {
